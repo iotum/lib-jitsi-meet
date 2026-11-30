@@ -191,8 +191,9 @@ class ScreenObtainer {
         // Starting Chrome 137 'echoCancellation' was turned off by default for screen share audio and needs to be
         // enabled explicity to avoid echo issues.
         // See https://issues.chromium.org/issues/422611724 and https://chromestatus.com/feature/5128140732760064 for more details.
+        // Electron honors 'restrictOwnAudio' starting with Electron 43.4.0, which bundles Chromium 150.
         const supportsRestrictOwnAudio = browser.isChromiumBased()
-            && browser.isEngineVersionGreaterThan(browser.isElectron() ? 156 : 141);
+            && browser.isEngineVersionGreaterThan(browser.isElectron() ? 149 : 141);
         const needsEchoCancellation = !audioQuality?.stereo
             && browser.isChromiumBased()
             && browser.isEngineVersionGreaterThan(136)
